@@ -1,0 +1,63 @@
+EVENTS.XML SNIPPETS
+
+Add these to your events.xml file.
+
+<!--begin AnimalBearVybor Bear Spawn Event -->
+	<event name="AnimalBearVybor">
+        <nominal>47</nominal>
+        <min>46</min>
+        <max>47</max>
+        <lifetime>180</lifetime>
+        <restock>0</restock>
+        <saferadius>10</saferadius>
+        <distanceradius>0</distanceradius>
+        <cleanupradius>0</cleanupradius>
+        <flags deletable="1" init_random="0" remove_damaged="1"/>
+        <position>player</position>
+        <limit>custom</limit>
+        <active>1</active>
+        <children>
+            <child lootmax="0" lootmin="0" max="4" min="2" type="Animal_UrsusArctos"/>
+        </children>
+    </event>
+<!--begin AnimalBearNovodmitrovsk Bear Spawn Event -->
+	<event name="AnimalBearNovodmitrovsk">
+        <nominal>79</nominal>
+        <min>78</min>
+        <max>79</max>
+        <lifetime>180</lifetime>
+        <restock>0</restock>
+        <saferadius>10</saferadius>
+        <distanceradius>0</distanceradius>
+        <cleanupradius>0</cleanupradius>
+        <flags deletable="1" init_random="0" remove_damaged="1"/>
+        <position>player</position>
+        <limit>custom</limit>
+        <active>1</active>
+        <children>
+            <child lootmax="0" lootmin="0" max="5" min="2" type="Animal_UrsusArctos"/>
+        </children>
+    </event>
+	
+CFG ENVIRONMENT SNIPPETS
+
+Add these to the list of file locations:
+<file path="env/AnimalBearVybor_territories.xml"/>
+<file path="env/AnimalBearNovodmitrovsk_territories.xml"/>
+
+Add these to the "behavior" section
+		<territory type="Herd" name="BearVybor" behavior="BlissBearGroupBeh">
+			<file usable="AnimalBearVybor_territories"/>
+		</territory>
+		
+		<territory type="Herd" name="BearNovodmitrovsk" behavior="BlissBearGroupBeh">
+			<file usable="AnimalBearNovodmitrovsk_territories"/>
+		</territory>
+		
+CFGEVENTSPAWNS SNIPPETS
+Add these to the list of events in your cfgeventspawns.xml file
+	<event name="AnimalBearVybor" />
+	<event name="AnimalBearNovodmitrovsk" />
+	
+Add the two "animalbearxxterrities.xml files to your server's env folder
+
